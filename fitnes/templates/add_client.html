@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>ФитнесЦентр - Добавить клиента</title></head>
+<body>
+<h2>Добавить клиента</h2>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <p>Фамилия: <input type="text" name="last_name" required></p>
+  <p>Имя: <input type="text" name="first_name" required></p>
+  <p>Отчество: <input type="text" name="middle_name"></p>
+  <p>Телефон: <input type="text" name="phone" required></p>
+  <p>Пароль: <input type="password" name="password" required></p>
+  <p>Дата рождения: <input type="date" name="birth_date" required></p>
+  <p>Пол:
+    <select name="gender">
+      <option value="М">М</option>
+      <option value="Ж">Ж</option>
+    </select>
+  </p>
+  <p>Скидка: <input type="number" name="discount" value="0" step="0.1"></p>
+  <p>Администратор: <input type="checkbox" name="is_admin"></p>
+  <p><button type="submit">Добавить</button></p>
+</form>
+<a href="{% url 'client_list' %}">Назад</a>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>ФитнесЦентр - Вход</title></head>
+<body>
+<h2>Вход</h2>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <p>Телефон: <input type="text" name="phone"></p>
+  <p>Пароль: <input type="password" name="password"></p>
+  <p><button type="submit">Войти</button></p>
+</form>
+<a href="{% url 'register' %}">Регистрация</a>
+</body>
+</html>

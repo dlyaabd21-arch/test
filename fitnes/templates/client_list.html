@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head><title>ФитнесЦентр - Клиенты</title></head>
+<body>
+<h2>Список клиентов</h2>
+<a href="{% url 'logout' %}">Выйти</a>
+{% if user.is_admin %} | <a href="{% url 'add_client' %}">Добавить клиента</a>{% endif %}
+
+<form method="get">
+  <p>
+    Поиск по фамилии: <input type="text" name="search" value="{{ search }}">
+    Пол:
+    <select name="gender">
+      <option value="">Все</option>
+      <option value="М" {% if gender_filter == 'М' %}selected{% endif %}>М</option>
+      <option value="Ж" {% if gender_filter == 'Ж' %}selected{% endif %}>Ж</option>
+    </select>
+    Сортировка:
+    <select name="sort">
+      <option value="">По умолчанию</option>
+      <option value="name" {% if sort == 'name' %}selected{% endif %}>По имени А→Я</option>
+    </select>
+    <button type="submit">Применить</button>
+  </p>
+</form>
+
+<table border="1">
+  <tr>
+    <th>Фамилия</th>
+    <th>Имя</th>
+    <th>Номер телефона</th>
+    <th>Дата рождения</th>
+    <th>Пол</th>
+    <th>Скидка</th>
+    {% if user.is_admin %}<th>Действия</th>{% endif %}
+  </tr>
+  {% for c in clients %}
+  <tr>
+    <td>{{ c.last_name }}</td>
+    <td>{{ c.first_name }}</td>
+    <td>{{ c.phone }}</td>
+    <td>{{ c.birth_date }}</td>
+    <td>{{ c.gender }}</td>
+    <td>{{ c.discount }}</td>
+    {% if user.is_admin %}
+    <td><a href="{% url 'delete_client' c.pk %}">Удалить</a></td>
+    {% endif %}
+  </tr>
+  {% empty %}
+  <tr><td colspan="7">Нет клиентов</td></tr>
+  {% endfor %}
+</table>
+</body>
+</html>

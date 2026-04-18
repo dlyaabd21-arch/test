@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>ФитнесЦентр - Регистрация</title></head>
+<body>
+<h2>Регистрация</h2>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <p>Фамилия: <input type="text" name="last_name" required></p>
+  <p>Имя: <input type="text" name="first_name" required></p>
+  <p>Отчество: <input type="text" name="middle_name"></p>
+  <p>Телефон: <input type="text" name="phone" required></p>
+  <p>Пароль: <input type="password" name="password" required></p>
+  <p>Дата рождения: <input type="date" name="birth_date" required></p>
+  <p>Пол:
+    <select name="gender">
+      <option value="М">М</option>
+      <option value="Ж">Ж</option>
+    </select>
+  </p>
+  <p><button type="submit">Зарегистрироваться</button></p>
+</form>
+<a href="{% url 'login' %}">Назад</a>
+</body>
+</html>
